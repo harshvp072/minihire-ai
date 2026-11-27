@@ -15,6 +15,10 @@ email-validator>=2.1.0
 sqlalchemy>=2.0.30
 psycopg2-binary>=2.9.9         # PostgreSQL driver for Supabase
 
+# ── Authentication ─────────────────────────────────────────────────────────────
+python-jose[cryptography]>=3.3.0  # JWT verification for Supabase tokens
+supabase>=2.0.0                   # Supabase Python client
+
 # ── PDF processing ─────────────────────────────────────────────────────────────
 pymupdf>=1.24.0                # fitz — text extraction
 

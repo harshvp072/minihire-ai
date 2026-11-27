@@ -1,5 +1,5 @@
 """
-Dashboard API route.
+Dashboard API route — protected by JWT auth.
 
 GET /api/dashboard/{candidate_id} — aggregated stats for the main dashboard
 """
@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
+from app.core.auth import AuthUser, get_current_user
 from app.db.database import get_db
 from app.models.candidate import Candidate
 from app.models.job import Job
@@ -22,13 +23,19 @@ router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
 
 
 @router.get("/{candidate_id}")
-def get_dashboard(candidate_id: int, db: Session = Depends(get_db)):
+def get_dashboard(
+    candidate_id: int,
+    db: Session = Depends(get_db),
+    current_user: AuthUser = Depends(get_current_user),
+):
     """
     Return all data needed to render the main dashboard for a candidate.
     """
     candidate = db.query(Candidate).filter(Candidate.id == candidate_id).first()
     if not candidate:
         raise HTTPException(status_code=404, detail="Candidate not found.")
+    if candidate.supabase_user_id != current_user.id:
+        raise HTTPException(status_code=403, detail="Access denied.")
 
     # Resume status
     resume = (
