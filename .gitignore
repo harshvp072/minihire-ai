@@ -35,5 +35,7 @@ models/
 *.log
 logs/
 
-# ── Test artifacts ────────────────────────────────────────────────────────────
-backend/tests/test_minihire.db
+# ── SQLite leftover files (project now uses Supabase) ─────────────────────────
+*.db
+*.db-shm
+*.db-wal
