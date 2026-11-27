@@ -58,7 +58,7 @@ export function DashboardOverviewPage({ candidateId }: PageProps) {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-96">
-        <div className="animate-spin h-10 w-10 border-b-2 border-navy-700 rounded-full" />
+        <div className="animate-spin h-10 w-10 border-b-2 border-blue-700 rounded-full" />
       </div>
     );
   }
@@ -76,13 +76,23 @@ export function DashboardOverviewPage({ candidateId }: PageProps) {
   const skillChartData = Object.entries(data.skills_by_category)
     .filter(([, skills]) => skills.length > 0)
     .map(([category, skills]) => ({
-      category: category.replace('_', ' '),
+      category: category.replaceAll('_', ' '),
       count: skills.length,
       fill: SKILL_COLORS[category] || '#6b7280',
     }));
 
+  const RADAR_LABELS: Record<string, string> = {
+    'programming languages': 'Languages',
+    'backend': 'Backend',
+    'frontend': 'Frontend',
+    'databases': 'Databases',
+    'ai ml': 'AI/ML',
+    'tools': 'Tools',
+    'soft skills': 'Soft Skills',
+  }
+
   const radarData = skillChartData.map(d => ({
-    subject: d.category.split(' ')[0],
+    subject: RADAR_LABELS[d.category] || d.category,
     value: d.count,
     fullMark: 10,
   }));
@@ -177,7 +187,7 @@ export function DashboardOverviewPage({ candidateId }: PageProps) {
             <h2 className="font-semibold text-gray-900 flex items-center gap-2">
               <Zap className="h-4 w-4 text-blue-500" /> Top Job Matches
             </h2>
-            <Link to="/recommendations" className="text-sm text-navy-700 hover:underline flex items-center gap-1">
+            <Link to="/recommendations" className="text-sm text-blue-700 hover:underline flex items-center gap-1">
               View all <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -187,7 +197,7 @@ export function DashboardOverviewPage({ candidateId }: PageProps) {
                 <div>
                   <Link
                     to={`/jobs/${match.job_id}?candidate=${candidateId}`}
-                    className="text-sm font-medium text-gray-900 hover:text-navy-700"
+                    className="text-sm font-medium text-gray-900 hover:text-blue-700"
                   >
                     {match.title}
                   </Link>

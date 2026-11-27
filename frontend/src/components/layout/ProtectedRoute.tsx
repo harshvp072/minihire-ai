@@ -12,7 +12,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="animate-spin h-10 w-10 border-b-2 border-navy-700 rounded-full" />
+        <div className="animate-spin h-10 w-10 border-b-2 border-blue-700 rounded-full" />
       </div>
     )
   }

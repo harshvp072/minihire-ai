@@ -97,7 +97,7 @@ export function JobRecommendationsPage({ candidateId }: PageProps) {
             onClick={() => setSortOrder(o)}
             className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
               sortOrder === o
-                ? 'bg-navy-700 text-white'
+                ? 'bg-blue-700 text-white'
                 : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-100'
             }`}
           >
@@ -121,7 +121,7 @@ export function JobRecommendationsPage({ candidateId }: PageProps) {
       {loading && (
         <div className="flex items-center justify-center py-20">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-navy-700 mx-auto mb-3" />
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-700 mx-auto mb-3" />
             <p className="text-gray-500 text-sm">Generating AI recommendations...</p>
             <p className="text-gray-400 text-xs mt-1">This may take 15–30 seconds</p>
           </div>
@@ -168,7 +168,7 @@ function JobCard({ rec, candidateId }: { rec: JobRecommendation; candidateId: nu
             </div>
             <Link
               to={`/jobs/${rec.job_id}?candidate=${candidateId}`}
-              className="text-xs text-navy-700 hover:underline whitespace-nowrap flex items-center gap-1"
+              className="text-xs text-blue-700 hover:underline whitespace-nowrap flex items-center gap-1"
             >
               Details <ChevronRight className="h-3 w-3" />
             </Link>
@@ -188,9 +188,13 @@ function JobCard({ rec, candidateId }: { rec: JobRecommendation; candidateId: nu
             {rec.missing_skills.slice(0, 3).map(s => (
               <Badge key={s} variant="red" size="sm">{s}</Badge>
             ))}
-            {(rec.matched_skills.length + rec.missing_skills.length) > 8 && (
-              <Badge variant="gray" size="sm">+{rec.required_skills.length - 8} more</Badge>
-            )}
+            {(() => {
+              const shown = Math.min(rec.matched_skills.length, 5) + Math.min(rec.missing_skills.length, 3)
+              const total = rec.matched_skills.length + rec.missing_skills.length
+              return total > shown ? (
+                <Badge variant="gray" size="sm">+{total - shown} more</Badge>
+              ) : null
+            })()}
           </div>
 
           {/* AI Explanation */}

@@ -41,6 +41,18 @@ async def lifespan(app: FastAPI):
     finally:
         db.close()
 
+    # ── Configuration warnings ────────────────────────────────────────────────
+    if not settings.gemini_api_key:
+        logger.warning("GEMINI_API_KEY is not set — AI analysis and agent will be disabled.")
+    if not settings.supabase_jwt_secret or settings.supabase_jwt_secret == "your-supabase-jwt-secret-here":
+        logger.warning(
+            "SUPABASE_JWT_SECRET is not set. "
+            "Login will return 503. "
+            "Get it from: Supabase Dashboard -> Project Settings -> API -> JWT Settings -> JWT Secret"
+        )
+    else:
+        logger.info("JWT authentication configured.")
+
     logger.info("MiniHire AI ready on port %d.", settings.app_port)
     yield
     # ── Shutdown ─────────────────────────────────────────────────────────────
@@ -76,12 +88,17 @@ def create_app() -> FastAPI:
     def health():
         from app.services.vector_store import get_vector_store
         store = get_vector_store()
+        jwt_configured = bool(
+            settings.supabase_jwt_secret and
+            settings.supabase_jwt_secret != "your-supabase-jwt-secret-here"
+        )
         return {
             "status": "ok",
             "app": settings.app_name,
             "version": settings.app_version,
             "environment": settings.app_env,
             "gemini_configured": bool(settings.gemini_api_key),
+            "jwt_configured": jwt_configured,
             "vector_store_ready": store.is_ready,
             "vector_store_size": store.size,
         }

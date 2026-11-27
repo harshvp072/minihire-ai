@@ -124,6 +124,7 @@ class TestResumeUpload:
         )
 
     def test_upload_non_pdf_rejected(self, client):
+        # Auth is mocked — only validation matters here
         resp = client.post(
             "/api/resume/upload",
             files={"file": ("resume.txt", b"plain text", "text/plain")},
@@ -161,15 +162,21 @@ class TestResumeUpload:
             "/api/resume/upload",
             files={"file": ("resume.pdf", self._make_pdf_bytes(), "application/pdf")},
         )
-        # Could be 201 (success) or 422 (PDF has no selectable text in minimal PDF)
+        # Could be 201 (success) or 422 (minimal PDF has no selectable text)
         assert resp.status_code in (201, 422)
 
 
 class TestSkillsEndpoint:
-    def _create_candidate_with_skills(self, db_session):
+    def _create_authed_candidate_with_skills(self, db_session):
+        """Create a candidate owned by the test user (TEST_USER_ID from conftest)."""
+        from tests.conftest import TEST_USER_ID
         from app.models.candidate import Candidate
         from app.models.skill import Skill
-        c = Candidate(full_name="Alice", email="alice@test.com")
+        c = Candidate(
+            full_name="Alice",
+            email="alice@test.com",
+            supabase_user_id=TEST_USER_ID,
+        )
         db_session.add(c)
         db_session.commit()
         db_session.refresh(c)
@@ -179,7 +186,7 @@ class TestSkillsEndpoint:
         return c
 
     def test_get_skills_for_candidate(self, client, db_session):
-        c = self._create_candidate_with_skills(db_session)
+        c = self._create_authed_candidate_with_skills(db_session)
         resp = client.get(f"/api/skills/{c.id}")
         assert resp.status_code == 200
         data = resp.json()
@@ -197,8 +204,14 @@ class TestDashboardEndpoint:
         assert resp.status_code == 404
 
     def test_dashboard_returns_stats(self, client, db_session):
+        """Dashboard requires the candidate to be owned by the requesting user."""
+        from tests.conftest import TEST_USER_ID
         from app.models.candidate import Candidate
-        c = Candidate(full_name="Bob", email="bob@test.com")
+        c = Candidate(
+            full_name="Bob",
+            email="bob@test.com",
+            supabase_user_id=TEST_USER_ID,
+        )
         db_session.add(c)
         db_session.commit()
         db_session.refresh(c)

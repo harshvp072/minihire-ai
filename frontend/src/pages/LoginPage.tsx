@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Sparkles, Mail, Lock, Eye, EyeOff, LogIn } from 'lucide-react'
+import { Sparkles, Mail, Lock, Eye, EyeOff, LogIn, AlertTriangle } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { Button } from '../components/ui/Button'
 import { Alert } from '../components/ui/Alert'
+import { api } from '../services/api'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -12,6 +13,14 @@ export function LoginPage() {
   const [showPass, setShowPass] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [jwtWarning, setJwtWarning] = useState(false)
+
+  // Check if JWT is configured on the backend
+  useEffect(() => {
+    api.health().then(h => {
+      if (!(h as any).jwt_configured) setJwtWarning(true)
+    }).catch(() => {})
+  }, [])
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,7 +44,7 @@ export function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 justify-center">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-700 to-violet-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-violet-500 flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
             <span className="text-xl font-bold text-gray-900">MiniHire AI</span>
@@ -46,6 +55,20 @@ export function LoginPage() {
 
         {/* Card */}
         <div className="bg-white rounded-2xl border border-gray-200 shadow-card p-8">
+          {jwtWarning && (
+            <div className="mb-5 flex gap-3 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+              <AlertTriangle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-semibold text-amber-800">Backend not fully configured</p>
+                <p className="text-xs text-amber-700 mt-0.5">
+                  Set <code className="bg-amber-100 px-1 rounded">SUPABASE_JWT_SECRET</code> in{' '}
+                  <code className="bg-amber-100 px-1 rounded">backend/.env</code> to enable login.
+                  Get it from: Supabase Dashboard → Project Settings → API → JWT Settings.
+                </p>
+              </div>
+            </div>
+          )}
+
           {error && (
             <Alert type="error" message={error} onClose={() => setError(null)} className="mb-5" />
           )}
@@ -64,7 +87,7 @@ export function LoginPage() {
                   onChange={e => setEmail(e.target.value)}
                   required
                   placeholder="you@example.com"
-                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
@@ -82,7 +105,7 @@ export function LoginPage() {
                   onChange={e => setPassword(e.target.value)}
                   required
                   placeholder="Enter your password"
-                  className="w-full pl-9 pr-10 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+                  className="w-full pl-9 pr-10 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
                 <button
                   type="button"
@@ -102,7 +125,7 @@ export function LoginPage() {
 
           <div className="mt-6 text-center text-sm text-gray-500">
             Don't have an account?{' '}
-            <Link to="/register" className="text-navy-700 font-medium hover:underline">
+            <Link to="/register" className="text-blue-700 font-medium hover:underline">
               Create one
             </Link>
           </div>

@@ -61,20 +61,20 @@ export function ExploreJobsPage({ candidateId }: PageProps) {
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && search(1)}
               placeholder="Job title, skill, or company..."
-              className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+              className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
             />
           </div>
           <input
             value={location}
             onChange={e => setLocation(e.target.value)}
             placeholder="Location"
-            className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 outline-none"
+            className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
           />
           <div className="flex gap-2">
             <select
               value={expLevel}
               onChange={e => setExpLevel(e.target.value)}
-              className="flex-1 px-2 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 outline-none"
+              className="flex-1 px-2 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 outline-none"
             >
               <option value="">All levels</option>
               <option value="intern">Intern</option>
@@ -95,12 +95,18 @@ export function ExploreJobsPage({ candidateId }: PageProps) {
         <p className="text-sm text-gray-500 mb-4">{result.total} jobs found</p>
       )}
 
+      {/* Show spinner on first load; show overlay on subsequent searches */}
       {loading && !result ? (
         <div className="flex justify-center py-16">
-          <div className="animate-spin h-8 w-8 border-b-2 border-navy-700 rounded-full" />
+          <div className="animate-spin h-8 w-8 border-b-2 border-blue-700 rounded-full" />
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className={`space-y-3 relative transition-opacity ${loading ? 'opacity-50 pointer-events-none' : ''}`}>
+          {loading && (
+            <div className="absolute inset-0 flex items-center justify-center z-10">
+              <div className="animate-spin h-6 w-6 border-b-2 border-blue-700 rounded-full" />
+            </div>
+          )}
           {result?.jobs.map(job => (
             <JobListCard key={job.id} job={job} candidateId={candidateId} />
           ))}
@@ -154,7 +160,7 @@ function JobListCard({ job, candidateId }: { job: Job; candidateId: number | nul
         </div>
         <Link
           to={`/jobs/${job.id}${candidateId ? `?candidate=${candidateId}` : ''}`}
-          className="flex items-center gap-1 text-xs text-navy-700 hover:underline whitespace-nowrap"
+          className="flex items-center gap-1 text-xs text-blue-700 hover:underline whitespace-nowrap"
         >
           View <ChevronRight className="h-3 w-3" />
         </Link>

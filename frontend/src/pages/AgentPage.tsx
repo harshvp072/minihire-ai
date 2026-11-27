@@ -41,10 +41,15 @@ export function AgentPage({ candidateId }: PageProps) {
     setMessages(prev => [...prev, userMsg]);
     setLoading(true);
 
-    const history: AgentMessage[] = messages.map(m => ({ role: m.role, content: m.content }));
+    // Build history BEFORE adding the new message so the backend gets full context
+    // Include the user message we just added manually
+    const history: AgentMessage[] = [
+      ...messages.map(m => ({ role: m.role, content: m.content })),
+      { role: 'user' as const, content: text },
+    ]
 
     try {
-      const result = await api.agentChat(text, candidateId, history);
+      const result = await api.agentChat(text, candidateId, history.slice(0, -1))
       const assistantMsg: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
@@ -69,7 +74,7 @@ export function AgentPage({ candidateId }: PageProps) {
     <div className="max-w-3xl mx-auto px-6 py-8 h-screen flex flex-col">
       {/* Header */}
       <div className="mb-6 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-700 to-violet-500 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-violet-500 flex items-center justify-center">
           <Sparkles className="h-5 w-5 text-white" />
         </div>
         <div>
@@ -94,7 +99,7 @@ export function AgentPage({ candidateId }: PageProps) {
                 <button
                   key={s}
                   onClick={() => sendMessage(s)}
-                  className="px-4 py-2 text-sm text-navy-700 bg-navy-50 border border-navy-100 rounded-full hover:bg-navy-100 transition-colors"
+                  className="px-4 py-2 text-sm text-blue-700 bg-blue-50 border border-navy-100 rounded-full hover:bg-navy-100 transition-colors"
                 >
                   {s}
                 </button>
@@ -106,7 +111,7 @@ export function AgentPage({ candidateId }: PageProps) {
         {messages.map(msg => (
           <div key={msg.id} className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
             <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${
-              msg.role === 'user' ? 'bg-navy-700' : 'bg-gray-100'
+              msg.role === 'user' ? 'bg-blue-700' : 'bg-gray-100'
             }`}>
               {msg.role === 'user'
                 ? <User className="h-4 w-4 text-white" />
@@ -129,7 +134,7 @@ export function AgentPage({ candidateId }: PageProps) {
               )}
               <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                 msg.role === 'user'
-                  ? 'bg-navy-700 text-white rounded-tr-sm'
+                  ? 'bg-blue-700 text-white rounded-tr-sm'
                   : msg.error
                     ? 'bg-red-50 text-red-800 border border-red-200 rounded-tl-sm'
                     : 'bg-white border border-gray-200 text-gray-800 rounded-tl-sm shadow-card'
@@ -169,7 +174,7 @@ export function AgentPage({ candidateId }: PageProps) {
           onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage(input)}
           placeholder="Ask about jobs, your skills, or career advice..."
           disabled={loading}
-          className="flex-1 px-4 py-3 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none disabled:opacity-50"
+          className="flex-1 px-4 py-3 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
         />
         <Button onClick={() => sendMessage(input)} loading={loading} disabled={!input.trim()}>
           <Send className="h-4 w-4" />

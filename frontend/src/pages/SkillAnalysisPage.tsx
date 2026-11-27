@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BarChart2, CheckCircle, XCircle, Lightbulb, Upload } from 'lucide-react';
+import { BarChart2, CheckCircle, XCircle, Lightbulb } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
@@ -59,7 +59,7 @@ export function SkillAnalysisPage({ candidateId }: PageProps) {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-96">
-        <div className="animate-spin h-10 w-10 border-b-2 border-navy-700 rounded-full" />
+        <div className="animate-spin h-10 w-10 border-b-2 border-blue-700 rounded-full" />
       </div>
     );
   }

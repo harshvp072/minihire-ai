@@ -108,7 +108,7 @@ export function ResumeUploadPage({ onCandidateCreated }: PageProps) {
           onDrop={onDrop}
           className={clsx(
             'border-2 border-dashed rounded-xl p-10 flex flex-col items-center justify-center gap-4 transition-colors cursor-pointer',
-            dragging ? 'border-navy-500 bg-navy-50' : 'border-gray-300 hover:border-gray-400'
+            dragging ? 'border-navy-500 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
           )}
           onClick={() => document.getElementById('resume-input')?.click()}
         >
@@ -155,7 +155,7 @@ export function ResumeUploadPage({ onCandidateCreated }: PageProps) {
             </div>
             <div className="h-1.5 bg-gray-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-navy-700 rounded-full transition-all duration-500"
+                className="h-full bg-blue-700 rounded-full transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>

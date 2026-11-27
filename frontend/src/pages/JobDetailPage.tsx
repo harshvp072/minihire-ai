@@ -49,7 +49,7 @@ export function JobDetailPage() {
   if (loadingJob) {
     return (
       <div className="flex items-center justify-center min-h-96">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-navy-700" />
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-700" />
       </div>
     );
   }
@@ -91,7 +91,7 @@ export function JobDetailPage() {
             href={job.application_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-4 text-sm text-navy-700 hover:underline"
+            className="inline-flex items-center gap-2 mt-4 text-sm text-blue-700 hover:underline"
           >
             <ExternalLink className="h-4 w-4" /> Apply on company website
           </a>

@@ -80,7 +80,7 @@ export function RegisterPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 justify-center">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-700 to-violet-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-700 to-violet-500 flex items-center justify-center">
               <Sparkles className="h-5 w-5 text-white" />
             </div>
             <span className="text-xl font-bold text-gray-900">MiniHire AI</span>
@@ -109,7 +109,7 @@ export function RegisterPage() {
                   onChange={e => setFullName(e.target.value)}
                   required
                   placeholder="Harsh Vardhan"
-                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
@@ -127,7 +127,7 @@ export function RegisterPage() {
                   onChange={e => setEmail(e.target.value)}
                   required
                   placeholder="you@example.com"
-                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
@@ -145,7 +145,7 @@ export function RegisterPage() {
                   onChange={e => setPassword(e.target.value)}
                   required
                   placeholder="At least 6 characters"
-                  className="w-full pl-9 pr-10 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+                  className="w-full pl-9 pr-10 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
                 <button
                   type="button"
@@ -170,7 +170,7 @@ export function RegisterPage() {
                   onChange={e => setConfirmPassword(e.target.value)}
                   required
                   placeholder="Repeat your password"
-                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-navy-500 focus:border-transparent outline-none"
+                  className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
                 />
               </div>
             </div>
@@ -183,7 +183,7 @@ export function RegisterPage() {
 
           <div className="mt-6 text-center text-sm text-gray-500">
             Already have an account?{' '}
-            <Link to="/login" className="text-navy-700 font-medium hover:underline">
+            <Link to="/login" className="text-blue-700 font-medium hover:underline">
               Sign in
             </Link>
           </div>

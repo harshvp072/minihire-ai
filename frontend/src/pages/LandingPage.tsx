@@ -59,7 +59,7 @@ export function LandingPage() {
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-navy-700 to-violet-500 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-700 to-violet-500 flex items-center justify-center">
               <Sparkles className="h-4 w-4 text-white" />
             </div>
             <span className="font-bold text-gray-900">MiniHire AI</span>
@@ -85,7 +85,7 @@ export function LandingPage() {
         </Badge>
         <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-6">
           Your Skills.{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-navy-700 to-violet-500">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-violet-500">
             Your Next Opportunity.
           </span>
         </h1>
@@ -182,7 +182,7 @@ export function LandingPage() {
                 {i < STEPS.length - 1 && (
                   <div className="hidden md:block absolute top-6 left-1/2 w-full h-px bg-gray-200" />
                 )}
-                <div className="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-navy-700 text-white font-bold text-sm mb-4">
+                <div className="relative inline-flex items-center justify-center w-12 h-12 rounded-full bg-blue-700 text-white font-bold text-sm mb-4">
                   {step}
                 </div>
                 <h3 className="font-semibold text-gray-900 mb-2">{title}</h3>
@@ -194,7 +194,7 @@ export function LandingPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-navy-700 to-violet-600 py-16">
+      <section className="bg-gradient-to-r from-blue-700 to-violet-600 py-16">
         <div className="max-w-2xl mx-auto text-center px-6">
           <h2 className="text-3xl font-bold text-white mb-4">Ready to find your next opportunity?</h2>
           <p className="text-blue-100 mb-8">Upload your resume and get AI-powered job recommendations in seconds.</p>
@@ -211,7 +211,7 @@ export function LandingPage() {
       <footer className="border-t border-gray-200 py-8">
         <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded bg-gradient-to-br from-navy-700 to-violet-500 flex items-center justify-center">
+            <div className="w-6 h-6 rounded bg-gradient-to-br from-blue-700 to-violet-500 flex items-center justify-center">
               <Sparkles className="h-3 w-3 text-white" />
             </div>
             <span className="text-sm font-semibold text-gray-700">MiniHire AI</span>

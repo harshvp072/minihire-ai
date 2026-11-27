@@ -52,10 +52,11 @@ export function ResumeAnalysisPage({ candidateId }: PageProps) {
     setSaving(true);
     setSaveSuccess(false);
     try {
-      await api.updateProfile(candidateId, {
+      const payload = {
         full_name: profile.full_name ?? undefined,
         ...(profile.parsed_profile ?? {}),
-      });
+      }
+      await api.updateProfile(candidateId, payload);
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
     } catch (err) {
@@ -69,7 +70,7 @@ export function ResumeAnalysisPage({ candidateId }: PageProps) {
     return (
       <div className="flex items-center justify-center min-h-96">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-navy-700 mx-auto mb-3" />
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-700 mx-auto mb-3" />
           <p className="text-gray-500 text-sm">Loading your profile...</p>
         </div>
       </div>
