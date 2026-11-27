@@ -21,36 +21,12 @@ function AppRoutes() {
 
   return (
     <Routes>
-      {/* Public */}
+      {/* Public — no sidebar */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
 
-      {/* Resume upload — protected but outside dashboard layout */}
-      <Route
-        path="/resume/upload"
-        element={
-          <ProtectedRoute>
-            <div className="min-h-screen bg-gray-50">
-              <div className="max-w-4xl mx-auto">
-                <div className="p-4 border-b border-gray-200 bg-white flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <a href="/" className="text-sm font-bold text-gray-900">MiniHire AI</a>
-                    <span className="text-gray-400">/</span>
-                    <span className="text-sm text-gray-600">Upload Resume</span>
-                  </div>
-                  {user && (
-                    <span className="text-xs text-gray-500">{user.email}</span>
-                  )}
-                </div>
-              </div>
-              <ResumeUploadPage onCandidateCreated={setCandidateId} />
-            </div>
-          </ProtectedRoute>
-        }
-      />
-
-      {/* Protected dashboard routes */}
+      {/* All protected pages share the DashboardLayout (sidebar always visible) */}
       <Route
         element={
           <ProtectedRoute>
@@ -59,6 +35,7 @@ function AppRoutes() {
         }
       >
         <Route path="/dashboard"       element={<DashboardOverviewPage candidateId={candidateId} />} />
+        <Route path="/resume/upload"   element={<ResumeUploadPage onCandidateCreated={setCandidateId} />} />
         <Route path="/resume/analysis" element={<ResumeAnalysisPage candidateId={candidateId} />} />
         <Route path="/recommendations" element={<JobRecommendationsPage candidateId={candidateId} />} />
         <Route path="/jobs"            element={<ExploreJobsPage candidateId={candidateId} />} />
@@ -112,9 +89,12 @@ function SettingsPage({
           Signed in as: <span className="font-medium text-gray-900">{email}</span>
         </p>
         <p className="text-sm text-gray-600 mb-4">
-          Candidate ID: <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">{candidateId ?? 'None — upload a resume first'}</code>
+          Candidate ID:{' '}
+          <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+            {candidateId ?? 'None — upload a resume first'}
+          </code>
         </p>
-        <div className="flex gap-3">
+        <div className="flex gap-3 flex-wrap">
           {candidateId && (
             <button
               onClick={onClear}
